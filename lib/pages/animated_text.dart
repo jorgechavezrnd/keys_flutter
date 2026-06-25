@@ -27,7 +27,7 @@ class _AnimatedTextState extends State<AnimatedText> {
           child: Text(
             _counter.toString(),
             key: ValueKey(
-              _counter
+              _counter,
             ),
             style: const TextStyle(
               fontSize: 25,
