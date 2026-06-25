@@ -29,7 +29,7 @@ class _KeyPageState extends State<KeyPage> {
   /// ///////////////////////////////////////////////////////////////////////////
   /// Preserves the widget state, NOT friendly with testing, allows to access
   /// the widget context and the widget state (StatefulWidget), exposes the
-  /// widget, could be used as a global variable (you should be careful!)
+  /// widget, could be used as a global variable (you should be careful)
   /// ///////////////////////////////////////////////////////////////////////////
 
   @override
