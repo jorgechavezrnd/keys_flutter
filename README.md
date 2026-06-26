@@ -121,6 +121,49 @@ The `ValueKey(value)` is crucial because when items are reordered, Flutter uses 
 
 </details>
 
+<details>
+<summary><strong>Moving Widgets with GlobalKey</strong></summary>
+
+This example demonstrates using `GlobalKey` to preserve the widget state when a widget is moved between different locations in the widget tree. Unlike local keys, `GlobalKey` allows access to a widget's state from anywhere in the application.
+
+In `movable_widget_page.dart`, we have a `CounterButton` that can be moved between the body and the app bar using a `GlobalKey`:
+
+```dart
+class _MovableWidgetPageState extends State<MovableWidgetPage> {
+  bool _inBody = true;
+  final counterKey = GlobalKey();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        title: !_inBody ? CounterButton(
+          key: counterKey,
+        ) : null,
+        actions: [
+          Switch(
+            value: _inBody,
+            onChanged: (value) {
+              setState(() {
+                _inBody = value;
+              });
+            },
+          ),
+        ],
+      ),
+      body: _inBody ? CounterButton(
+        key: counterKey,
+      ) : null,
+    );
+  }
+}
+```
+
+The `GlobalKey` ensures that the `CounterButton`'s state (the counter value) is preserved even when the widget moves from the body to the app bar title or vice versa. Without the `GlobalKey`, the widget state would be lost during the relocation because Flutter would consider it a different widget instance.
+
+</details>
+
 ## Resources
 
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.
