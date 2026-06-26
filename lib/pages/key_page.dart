@@ -27,9 +27,9 @@ class _KeyPageState extends State<KeyPage> {
   /// ///////////////////////////////////////////////////////////////////////////
   /// GLOBAL KEYS GlobalKey  (  GlobalObjectKey,  LazyGlobalObjectKey )
   /// ///////////////////////////////////////////////////////////////////////////
-  /// Preserves the widget state, NOT friendly with testing, allows to access
-  /// the widget context and the widget state (StatefulWidget), exposes the
-  /// widget, could be used as a global variable (you should be careful)
+  /// Preserves the widget state, NOT friendly with testing, allows to access to
+  /// the widget context and the widget state (StatefulWidget), expensive,
+  /// could be used as a global variable (you should be careful)
   /// ///////////////////////////////////////////////////////////////////////////
 
   @override
