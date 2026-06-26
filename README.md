@@ -85,6 +85,42 @@ By assigning unique keys to each `CounterButton`, Flutter can properly identify 
 
 </details>
 
+<details>
+<summary><strong>Reorderable List with ValueKey</strong></summary>
+
+This example demonstrates using `ValueKey` with `ReorderableListView.builder` to maintain the correct state of list items when they are reordered. The `ValueKey` is essential here because it ensures that each list item retains its identity during reordering operations.
+
+In `numbers_page.dart`, we generate a list of 100 numbers and make them reorderable:
+
+```dart
+ReorderableListView.builder(
+  onReorderItem: (oldIndex, newIndex) {
+    _numbers.insert(
+      newIndex,
+      _numbers.removeAt(oldIndex),
+    );
+  },
+  itemBuilder: (_, index) {
+    final value = _numbers[index];
+
+    return ListTile(
+      key: ValueKey(value),
+      title: Text(
+        '$value',
+        style: const TextStyle(
+          fontSize: 30,
+        ),
+      ),
+    );
+  },
+  itemCount: _numbers.length,
+)
+```
+
+The `ValueKey(value)` is crucial because when items are reordered, Flutter uses the key to track which item corresponds to which data. Without the key, Flutter might incorrectly associate the widget state with a different item in the list, causing state inconsistencies and visual bugs during reordering.
+
+</details>
+
 ## Resources
 
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.
