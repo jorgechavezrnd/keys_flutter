@@ -4,11 +4,17 @@ class CounterButton extends StatefulWidget {
   const CounterButton({super.key});
 
   @override
-  State<CounterButton> createState() => _CounterButtonState();
+  State<CounterButton> createState() => CounterButtonState();
 }
 
-class _CounterButtonState extends State<CounterButton> {
+class CounterButtonState extends State<CounterButton> {
   int _counter = 0;
+
+  void reset() {
+    setState(() {
+      _counter = 0;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

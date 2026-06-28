@@ -221,6 +221,108 @@ When the orientation changes, the parent layout changes from `Column` to `Row`, 
 
 </details>
 
+<details>
+<summary><strong>Controlling Widget State and Drawer with GlobalKey</strong></summary>
+
+This example extends the `GlobalKey` usage by adding two practical capabilities:
+
+- Calling a method from a child `StatefulWidget` state to reset the counter
+- Opening a `Scaffold` drawer from a custom leading button in the `AppBar`
+
+In `counter_button.dart`, the state class is exposed and includes a `reset()` method:
+
+```dart
+class CounterButton extends StatefulWidget {
+  const CounterButton({super.key});
+
+  @override
+  State<CounterButton> createState() => CounterButtonState();
+}
+
+class CounterButtonState extends State<CounterButton> {
+  int _counter = 0;
+
+  void reset() {
+    setState(() {
+      _counter = 0;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed: () {
+        setState(() {
+          _counter++;
+        });
+      },
+      child: Text(
+        _counter.toString(),
+        style: const TextStyle(
+          fontSize: 35,
+        ),
+      ),
+    );
+  }
+}
+```
+
+In `movable_widget_page.dart`, we use typed global keys to access both the counter state and the scaffold state:
+
+```dart
+class _MovableWidgetPageState extends State<MovableWidgetPage> {
+  bool _inBody = true;
+  final counterKey = GlobalKey<CounterButtonState>();
+  final scaffoldKey = GlobalKey<ScaffoldState>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      key: scaffoldKey,
+      drawer: const Drawer(),
+      appBar: AppBar(
+        leading: IconButton(
+          onPressed: () {
+            scaffoldKey.currentState?.openDrawer();
+          },
+          icon: const Icon(
+            Icons.menu,
+            color: Colors.black,
+          ),
+        ),
+        backgroundColor: Colors.white,
+        title: !_inBody ? CounterButton(
+          key: counterKey,
+        ) : null,
+        actions: [
+          TextButton(
+            onPressed: () {
+              counterKey.currentState?.reset();
+            },
+            child: const Text('reset'),
+          ),
+          Switch(
+            value: _inBody,
+            onChanged: (value) {
+              setState(() {
+                _inBody = value;
+              });
+            },
+          ),
+        ],
+      ),
+      body: _inBody ? CounterButton(
+        key: counterKey,
+      ) : null,
+    );
+  }
+}
+```
+
+Using `GlobalKey<CounterButtonState>` allows calling `reset()` from the parent, while `GlobalKey<ScaffoldState>` gives direct control over the scaffold to open the drawer from the custom leading button.
+
+</details>
+
 ## Resources
 
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.

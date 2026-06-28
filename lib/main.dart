@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:keys/pages/list_page.dart';
+import 'package:keys/pages/movable_widget_page.dart';
 
 void main() {
   runApp(const MainApp());
@@ -11,7 +11,7 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      home: ListPage(),
+      home: MovableWidgetPage(),
     );
   }
 }
