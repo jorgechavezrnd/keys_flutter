@@ -164,6 +164,63 @@ The `GlobalKey` ensures that the `CounterButton`'s state (the counter value) is 
 
 </details>
 
+<details>
+<summary><strong>Preserving Scroll Position with GlobalKey and OrientationBuilder</strong></summary>
+
+This example demonstrates using `GlobalKey` inside an `OrientationBuilder` to preserve a `ListView` state when the layout changes between portrait and landscape.
+
+In `list_page.dart`, the same `ListView.builder` (with the same `GlobalKey`) is reused in different widget structures depending on the current orientation:
+
+```dart
+class _ListPageState extends State<ListPage> {
+  final listKey = GlobalKey();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(),
+      body: OrientationBuilder(
+        builder: (_, orientation) {
+          final listView = ListView.builder(
+            key: listKey,
+            itemBuilder: (_, index) {
+              return ListTile(
+                title: Text('$index'),
+              );
+            },
+            itemCount: 1000,
+          );
+
+          if (orientation == Orientation.portrait) {
+            return Column(
+              children: [
+                const Text('PORTRAIT'),
+                Expanded(
+                  child: listView,
+                ),
+              ],
+            );
+          }
+
+          return Row(
+            children: [
+              const Expanded(child: Text('LANDSCAPE')),
+              Expanded(
+                child: listView,
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+```
+
+When the orientation changes, the parent layout changes from `Column` to `Row`, but the list keeps its identity thanks to the `GlobalKey`. This helps preserve internal state (such as scroll position) across these structural UI changes.
+
+</details>
+
 ## Resources
 
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.
